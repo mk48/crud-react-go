@@ -29,6 +29,16 @@ jobs:
         with:
           fetch-depth: 0 # full history + tags for `git describe`
 
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: api/go.mod
+          cache-dependency-path: api/go.sum
+
+      - name: Go tests
+        working-directory: api
+        run: go test ./...
+
       - name: Compute version
         id: version
         run: echo "version=$(git describe --tags --always --dirty)" >> "$GITHUB_OUTPUT"
