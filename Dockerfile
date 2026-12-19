@@ -5,8 +5,8 @@
 #   docker build --build-arg VERSION=$(git describe --tags --always) -t kfamily .
 
 ### Web: build the React app into api/internal/webui/dist (see web/vite.config.ts)
-FROM node:24-alpine AS web
-RUN npm install --global pnpm@11
+FROM node:26-alpine AS web
+RUN npm install --global pnpm@12
 WORKDIR /src/web
 COPY web/package.json web/pnpm-lock.yaml web/pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
